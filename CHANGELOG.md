@@ -63,6 +63,7 @@ grep -rln "harness-core:code-review" docs/ templates/ README.md          # ス�
 - 新しいフック `pre-commit-review-name`: このコミットで増える `docs/reviews/` の記録の名前の秒が `00`、または取得済みの upstream に同じ名前があれば知らせる。**止めない**
 - **`pre-push-check` が、記録済みのコミットを MISSING と判定して push を止めていた。** `%h` の桁はリポジトリが大きくなると伸びるが、台帳は 7 文字で書く。完全なハッシュを取り、先頭 7 文字で台帳の行を探す。**既存の台帳は直さなくてよい**
 - テンプレート層: `docs/設計書/.doc-sync.md` の説明を同じ判定に合わせた（既存プロジェクトへは `harness-update` で届く）
+- **`CLAUDE.md`**（配布物ではなく、版は動かない）— §9 の「同じ判定を2箇所が持つ」を置き場の数（3）に合わせ、ProjectTemplete 側のコピーは `tests/git-scope.test.mjs` の検査の外なので `diff -q` で確かめると書いた
 
 docs 影響: あり（guide/運用ガイド.md のフックの表 / diagrams/05_フック発火タイミング図.md / diagrams/01_全体アーキテクチャ図.md / README.md — フックが増えたため）
 

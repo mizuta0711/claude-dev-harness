@@ -206,7 +206,7 @@ Linux と Windows の両方で回す。
 | `git push` 前の `claude plugin validate . --strict` | **deny**（§2・§3）。`claude` が無い場合は**そう言う**（版番号のせいにしない） |
 | **`plugins/` を触ったのに版を上げていない push** | **deny**（§2）。`validate` は**2ファイルの一致しか見ない**ので、これは別に検査する |
 
-**同じ判定を2箇所が持つ。片方だけ直さないこと。**
+**同じ判定を3箇所が持つ。1箇所だけ直さないこと。**
 
 | 置き場 | 効く範囲 |
 |--------|---------|
@@ -214,7 +214,8 @@ Linux と Windows の両方で回す。
 | `ProjectTemplete/.claude/` | **還元作業のセッション**（同一内容のコピー） |
 | `plugins/harness-core/hooks/scripts/git-scope.js` | **利用側プロジェクトへ配る**判定（`pre-commit-scope`） |
 
-`tests/git-scope.test.mjs` が乖離を検出する。
+`tests/git-scope.test.mjs` が1行目と3行目の乖離を検出する。2行目（ProjectTemplete 側のコピー）は検査の外なので、
+直したら `diff -q` で1行目との一致を確かめる。
 
 > **設計の理由（なぜ配布物のプラグインに置かないのか／なぜ置き場所が1箇所では足りないのか／
 > なぜ判定をコマンド位置に限るのか）は [`.claude/hooks/repo-guard.js`](.claude/hooks/repo-guard.js) の
